@@ -76,7 +76,7 @@ public class ChequeDAO {
 
         try {
             conn = BaseAccess.connect();
-            String sql = "UPDATE cheque SET id_compte = ?, dateDebut = ? WHERE id_cheque = ?";
+            String sql = "UPDATE cheque SET id_compte = ?, dateValide = ? WHERE id_cheque = ?";
             st = conn.prepareStatement(sql);
 
             st.setInt(1, cheque.getIdCompte());

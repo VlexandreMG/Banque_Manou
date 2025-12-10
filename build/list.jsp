@@ -32,6 +32,9 @@ List<Cheque> liste_cheque = (List<Cheque>) request.getAttribute("liste_cheque");
             <td>
                 <a href="delete?getIdCheque=<%= cs.getIdCheque() %>">Supprimer</a>
             </td>
+            <td>
+                <a href="update.jsp?getIdCheque=<%= cs.getIdCheque() %>">Modifier</a>
+            </td>
         </tr>
         <% 
         }
