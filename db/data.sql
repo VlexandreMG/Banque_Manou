@@ -51,3 +51,4 @@ INSERT INTO chequeStatus (id_cheque, id_status, date_change, porteur) VALUES
 
 SELECT * FROM chequeStatus
 
+SELECT MAX(ID) as maxId FROM chequeStatus;

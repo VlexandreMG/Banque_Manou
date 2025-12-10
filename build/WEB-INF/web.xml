@@ -39,4 +39,14 @@
         <url-pattern>/initStatus</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>AddChequeStatus</servlet-name>
+        <servlet-class>servlet.AddChequeStatus</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddChequeStatus</servlet-name>
+        <url-pattern>/addcs</url-pattern>
+    </servlet-mapping>
+
 </web-app>

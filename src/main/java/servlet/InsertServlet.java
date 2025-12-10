@@ -28,7 +28,7 @@ public class InsertServlet extends HttpServlet {
                 listeStatus = StatusDAO.findall();
                 req.setAttribute("listeStatus",listeStatus);
 
-                RequestDispatcher dispatch = req.getRequestDispatcher("/list.jsp");
+                RequestDispatcher dispatch = req .getRequestDispatcher("/addcs");
                 dispatch.forward(req,res);
             } catch (Exception e) {
                 e.printStackTrace();

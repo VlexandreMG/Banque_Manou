@@ -24,6 +24,8 @@ public class ChequeStatus {
         this.porteur = porteur;
     }
 
+    public ChequeStatus() {};
+
     public int getId() {
         return id;
     }
