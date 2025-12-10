@@ -1,0 +1,1029 @@
+package modele;
+
+import java.time.LocalDate;
+
+public class ChequeStatus {
+
+    private int id;
+    private int idCheque;
+    private int idStatus;
+    private LocalDate dateChange;
+    private String porteur;
+
+    public ChequeStatus(int id, int idCheque, int idStatus, LocalDate dateChange, String porteur) {
+        this.id = id;
+        this.idCheque = idCheque;
+        this.idStatus = idStatus;
+        this.dateChange = dateChange;
+        this.porteur = porteur;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getIdCheque() {
+        return idCheque;
+    }
+
+    public int getIdStatus() {
+        return idStatus;
+    }
+
+    public LocalDate getDateChange() {
+        return dateChange;
+    }
+
+    public String getPorteur() {
+        return porteur;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setIdCheque(int idCheque) {
+        this.idCheque = idCheque;
+    }
+
+    public void setIdStatus(int idStatus) {
+        this.idStatus = idStatus;
+    }
+
+    public void setDateChange(LocalDate dateChange) {
+        this.dateChange = dateChange;
+    }
+
+    public void setPorteur(String porteur) {
+        this.porteur = porteur;
+    }
+}
+package modele;
+
+import java.util.Date;
+
+public class MvtCompte {
+
+    private int idMvt;
+    private Date dateMvt;
+    private int idCompte;
+    private String type;
+    private double montant;
+    private String moyen;
+
+    public MvtCompte() {}
+
+    public MvtCompte(int idMvt, Date dateMvt, int idCompte, String type, double montant, String moyen) {
+        this.idMvt = idMvt;
+        this.dateMvt = dateMvt;
+        this.idCompte = idCompte;
+        this.type = type;
+        this.montant = montant;
+        this.moyen = moyen;
+    }
+
+    public int getIdMvt() {
+        return idMvt;
+    }
+
+    public void setIdMvt(int idMvt) {
+        this.idMvt = idMvt;
+    }
+
+    public Date getDateMvt() {
+        return dateMvt;
+    }
+
+    public void setDateMvt(Date dateMvt) {
+        this.dateMvt = dateMvt;
+    }
+
+    public int getIdCompte() {
+        return idCompte;
+    }
+
+    public void setIdCompte(int idCompte) {
+        this.idCompte = idCompte;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public double getMontant() {
+        return montant;
+    }
+
+    public void setMontant(double montant) {
+        this.montant = montant;
+    }
+
+    public String getMoyen() {
+        return moyen;
+    }
+
+    public void setMoyen(String moyen) {
+        this.moyen = moyen;
+    }
+}
+package modele;
+
+public class Compte {
+
+    private int idCompte;
+    private String nomCompte;
+    private double solde;
+    private int idProprio;
+
+    public Compte(int idCompte, String nomCompte, double solde, int idProprio) {
+        this.idCompte = idCompte;
+        this.nomCompte = nomCompte;
+        this.solde = solde;
+        this.idProprio = idProprio;
+    }
+
+    public int getIdCompte() {
+        return idCompte;
+    }
+
+    public String getNomCompte() {
+        return nomCompte;
+    }
+
+    public double getSolde() {
+        return solde;
+    }
+
+    public int getIdProprio() {
+        return idProprio;
+    }
+
+    public void setIdCompte(int idCompte) {
+        this.idCompte = idCompte;
+    }
+
+    public void setNomCompte(String nomCompte) {
+        this.nomCompte = nomCompte;
+    }
+
+    public void setSolde(double solde) {
+        this.solde = solde;
+    }
+
+    public void setIdProprio(int idProprio) {
+        this.idProprio = idProprio;
+    }
+}
+package modele;
+
+public class Client {
+
+    private int idClient;
+    private String nomClient;
+
+    public Client(int idClient, String nomClient) {
+        this.idClient = idClient;
+        this.nomClient = nomClient;
+    }
+
+    public int getIdClient() {
+        return idClient;
+    }
+
+    public String getNomClient() {
+        return nomClient;
+    }
+
+    public void setIdClient(int idClient) {
+        this.idClient = idClient;
+    }
+
+    public void setNomClient(String nomClient) {
+        this.nomClient = nomClient;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Client c = (Client) obj;
+        return idClient == c.idClient;
+    }
+}
+package modele;
+
+import java.time.LocalDate;
+
+public class Cheque {
+
+    private int idCheque;
+    private int idCompte;
+    private LocalDate dateFin;
+
+    // Constructeur
+    public Cheque(int idCheque, int idCompte, LocalDate dateFin) {
+        this.idCheque = idCheque;
+        this.idCompte = idCompte;
+        this.dateFin = dateFin;
+    }
+
+    // Getters
+    public int getIdCheque() {
+        return idCheque;
+    }
+
+    public int getIdCompte() {
+        return idCompte;
+    }
+
+    public LocalDate getDateFin() {
+        return dateFin;
+    }
+
+    // Setters
+    public void setIdCheque(int idCheque) {
+        this.idCheque = idCheque;
+    }
+
+    public void setIdCompte(int idCompte) {
+        this.idCompte = idCompte;
+    }
+
+    public void setDateFin(LocalDate dateFin) {
+        this.dateFin = dateFin;
+    }
+}
+package dao;
+
+import dao.database.BaseAccess;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import modele.MvtCompte;
+
+public class MvtCompteDAO {
+
+    public static MvtCompte findById(int idMvt) throws SQLException {
+        MvtCompte mvt = null;
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM mvt_compte WHERE idMvt = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, idMvt);
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                mvt = new MvtCompte(
+                    rs.getInt("idMvt"),
+                    rs.getDate("dateMvt"),
+                    rs.getInt("idCompte"),
+                    rs.getString("type"),
+                    rs.getDouble("montant"),
+                    rs.getString("moyen")
+                );
+            }
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return mvt;
+    }
+
+    // ➕ Insérer un mouvement
+    public static void insert(MvtCompte mvt) throws SQLException {
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "INSERT INTO mvt_compte(dateMvt, idCompte, type, montant, moyen) VALUES (?, ?, ?, ?, ?)";
+            st = conn.prepareStatement(sql);
+
+            st.setDate(1, new java.sql.Date(mvt.getDateMvt().getTime()));
+            st.setInt(2, mvt.getIdCompte());
+            st.setString(3, mvt.getType());
+            st.setDouble(4, mvt.getMontant());
+            st.setString(5, mvt.getMoyen());
+
+            st.executeUpdate();
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    // 📝 Modifier un mouvement
+    public static void update(MvtCompte mvt) throws SQLException {
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "UPDATE mvt_compte SET dateMvt = ?, idCompte = ?, type = ?, montant = ?, moyen = ? WHERE idMvt = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setDate(1, new java.sql.Date(mvt.getDateMvt().getTime()));
+            st.setInt(2, mvt.getIdCompte());
+            st.setString(3, mvt.getType());
+            st.setDouble(4, mvt.getMontant());
+            st.setString(5, mvt.getMoyen());
+            st.setInt(6, mvt.getIdMvt());
+
+            st.executeUpdate();
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    // ❌ Supprimer un mouvement
+    public static void delete(int idMvt) throws SQLException {
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "DELETE FROM mvt_compte WHERE idMvt = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, idMvt);
+            st.executeUpdate();
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    // 📜 Récupérer tous les mouvements
+    public static List<MvtCompte> findAll() throws SQLException {
+        List<MvtCompte> list = new ArrayList<>();
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM mvt_compte";
+            st = conn.prepareStatement(sql);
+            rs = st.executeQuery();
+
+            while (rs.next()) {
+                MvtCompte mvt = new MvtCompte(
+                    rs.getInt("idMvt"),
+                    rs.getDate("dateMvt"),
+                    rs.getInt("idCompte"),
+                    rs.getString("type"),
+                    rs.getDouble("montant"),
+                    rs.getString("moyen")
+                );
+                list.add(mvt);
+            }
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return list;
+    }
+}
+package dao;
+
+import dao.database.BaseAccess;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import modele.Compte;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CompteDAO {
+
+    public static Compte findById(int idCompte) throws SQLException {
+        Compte compte = null;
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM compte WHERE id_compte = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, idCompte);
+
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                compte = new Compte(
+                    rs.getInt("id_compte"),
+                    rs.getString("nom_compte"),
+                    rs.getDouble("solde"),
+                    rs.getInt("id_proprio")
+                );
+            }
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return compte;
+    }
+
+    public static void insert(Compte compte) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "INSERT INTO compte(nom_compte, solde, id_proprio) VALUES (?, ?, ?)";
+            st = conn.prepareStatement(sql);
+
+            st.setString(1, compte.getNomCompte());
+            st.setDouble(2, compte.getSolde());
+            st.setInt(3, compte.getIdProprio());
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static void update(Compte compte) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "UPDATE compte SET nom_compte = ?, solde = ?, id_proprio = ? WHERE id_compte = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setString(1, compte.getNomCompte());
+            st.setDouble(2, compte.getSolde());
+            st.setInt(3, compte.getIdProprio());
+            st.setInt(4, compte.getIdCompte());
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static void delete(int idCompte) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "DELETE FROM compte WHERE id_compte = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, idCompte);
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static List<Compte> findAll() throws SQLException {
+        List<Compte> comptes = new ArrayList<>();
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM compte";
+            st = conn.prepareStatement(sql);
+
+            rs = st.executeQuery();
+
+            while (rs.next()) {
+                Compte compte = new Compte(
+                    rs.getInt("id_compte"),
+                    rs.getString("nom_compte"),
+                    rs.getDouble("solde"),
+                    rs.getInt("id_proprio")
+                );
+                comptes.add(compte);
+            }
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return comptes;
+    }
+}
+package dao;
+
+import dao.database.BaseAccess;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Date;
+import modele.Cheque;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ChequeDAO {
+
+    // 🔍 Récupérer un chèque par son ID
+    public static Cheque findById(int idCheque) throws SQLException {
+        Cheque cheque = null;
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM cheque WHERE id_cheque = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, idCheque);
+
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                cheque = new Cheque(
+                    rs.getInt("id_cheque"),
+                    rs.getInt("id_compte"),
+                    rs.getDate("date_fin").toLocalDate()
+                );
+            }
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return cheque;
+    }
+
+    public static void insert(Cheque cheque) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "INSERT INTO cheque(id_compte, date_fin) VALUES (?, ?)";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, cheque.getIdCompte());
+            st.setDate(2, Date.valueOf(cheque.getDateFin()));
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static void update(Cheque cheque) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "UPDATE cheque SET id_compte = ?, date_fin = ? WHERE id_cheque = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, cheque.getIdCompte());
+            st.setDate(2, Date.valueOf(cheque.getDateFin()));
+            st.setInt(3, cheque.getIdCheque());
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static void delete(int idCheque) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "DELETE FROM cheque WHERE id_cheque = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, idCheque);
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static List<Cheque> findAll() throws SQLException {
+        List<Cheque> cheques = new ArrayList<>();
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM cheque";
+            st = conn.prepareStatement(sql);
+
+            rs = st.executeQuery();
+
+            while (rs.next()) {
+                Cheque cheque = new Cheque(
+                    rs.getInt("id_cheque"),
+                    rs.getInt("id_compte"),
+                    rs.getDate("date_fin").toLocalDate()
+                );
+                cheques.add(cheque);
+            }
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return cheques;
+    }
+}
+package dao;
+
+import dao.database.BaseAccess;
+import java.sql.Connection;
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import modele.ChequeStatus;
+
+public class ChequeStatusDAO {
+
+    public static ChequeStatus findById(int id) throws SQLException {
+        ChequeStatus cs = null;
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM cheque_status WHERE id = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, id);
+
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                cs = new ChequeStatus(
+                    rs.getInt("id"),
+                    rs.getInt("id_cheque"),
+                    rs.getInt("id_status"),
+                    rs.getDate("date_change").toLocalDate(),
+                    rs.getString("porteur")
+                );
+            }
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return cs;
+    }
+
+    // ➕ Insérer un ChequeStatus
+    public static void insert(ChequeStatus cs) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "INSERT INTO cheque_status(id_cheque, id_status, date_change, porteur) VALUES (?, ?, ?, ?)";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, cs.getIdCheque());
+            st.setInt(2, cs.getIdStatus());
+            st.setDate(3, Date.valueOf(cs.getDateChange()));
+            st.setString(4, cs.getPorteur());
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    // 📝 Modifier un ChequeStatus
+    public static void update(ChequeStatus cs) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "UPDATE cheque_status SET id_cheque = ?, id_status = ?, date_change = ?, porteur = ? WHERE id = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, cs.getIdCheque());
+            st.setInt(2, cs.getIdStatus());
+            st.setDate(3, Date.valueOf(cs.getDateChange()));
+            st.setString(4, cs.getPorteur());
+            st.setInt(5, cs.getId());
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    // ❌ Supprimer un ChequeStatus
+    public static void delete(int id) throws SQLException {
+
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "DELETE FROM cheque_status WHERE id = ?";
+            st = conn.prepareStatement(sql);
+
+            st.setInt(1, id);
+
+            st.executeUpdate();
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    // 📋 Récupérer tous les ChequeStatus
+    public static List<ChequeStatus> findAll() throws SQLException {
+        List<ChequeStatus> list = new ArrayList<>();
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM cheque_status";
+            st = conn.prepareStatement(sql);
+
+            rs = st.executeQuery();
+
+            while (rs.next()) {
+                list.add(new ChequeStatus(
+                    rs.getInt("id"),
+                    rs.getInt("id_cheque"),
+                    rs.getInt("id_status"),
+                    rs.getDate("date_change").toLocalDate(),
+                    rs.getString("porteur")
+                ));
+            }
+
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return list;
+    }
+}
+package dao;
+
+import dao.database.BaseAccess;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import modele.Client;
+
+public class ClientDAO {
+
+    public static Client findById(int idClient) throws SQLException {
+        Client client = null;
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM client WHERE id_client = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, idClient);
+
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                client = new Client(
+                    rs.getInt("id_client"),
+                    rs.getString("nom_client")
+                );
+            }
+
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return client;
+    }
+
+    public static void insert(Client c) throws SQLException {
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "INSERT INTO client(nom_client, id_compte) VALUES (?, ?)";
+            st = conn.prepareStatement(sql);
+            st.setString(1, c.getNomClient());
+
+            st.executeUpdate();
+
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static void update(Client c) throws SQLException {
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "UPDATE client SET nom_client = ?, id_compte = ? WHERE id_client = ?";
+            st = conn.prepareStatement(sql);
+            st.setString(1, c.getNomClient());
+            st.setInt(3, c.getIdClient());
+
+            st.executeUpdate();
+
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static void delete(int idClient) throws SQLException {
+        Connection conn = null;
+        PreparedStatement st = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "DELETE FROM client WHERE id_client = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, idClient);
+
+            st.executeUpdate();
+
+        } finally {
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+    }
+
+    public static List<Client> findAll() throws SQLException {
+        List<Client> clients = new ArrayList<>();
+
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "SELECT * FROM client";
+            st = conn.prepareStatement(sql);
+
+            rs = st.executeQuery();
+
+            while (rs.next()) {
+                clients.add(new Client(
+                    rs.getInt("id_client"),
+                    rs.getString("nom_client")
+                ));
+            }
+
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+        return clients;
+    }
+}
+package dao.database;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class BaseAccess {
+
+    private static final String URL = "jdbc:mysql://localhost:3306/banque";
+    private static final String USER = "root";
+    private static final String PASSWD = "";
+    private static final String CLASSNAME = "com.mysql.cj.jdbc.Driver";
+
+    private BaseAccess(){
+        
+    }
+
+    public static Connection connect() {
+        try {
+            Class.forName(CLASSNAME);
+            return DriverManager.getConnection(URL, USER, PASSWD);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+}

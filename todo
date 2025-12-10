@@ -1,0 +1,11 @@
+vita zay ny DAO rehetra inona amzay ny atao
+
+- manao exception : 
+    1 - misy cheque
+    2 - date valide 
+    3 - solde insuffisant
+    4 - cheque status correct
+
+Atao mandeha ilay encaisserCheque
+
+Manao classe service

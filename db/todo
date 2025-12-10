@@ -1,0 +1,22 @@
+Mouvement 
+    id
+    date
+    type Enum D - C 
+    montant 
+    idCompte
+    moyen => ex : tpe , gab
+
+Cheque 
+    idCheque
+    idCompte
+    Validite
+
+Status
+    id      1 ou 2
+    libelle Valide ou Vole
+
+ChequeStatus
+    id
+    idCheque
+    idStatus
+    Date -> date changement du status
