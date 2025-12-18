@@ -5,6 +5,9 @@
 <% 
 int idCheque = Integer.parseInt(request.getParameter("getIdCheque"));
 Cheque ch = ChequeDAO.findById(idCheque);
+
+List<ChequeStatus> listeChequeStatus = new ArrayList<>();
+listeChequeStatus = ChequeStatusDAO.findByIdCheque(idCheque);
 %>
 
 <!DOCTYPE html>
@@ -35,5 +38,41 @@ Cheque ch = ChequeDAO.findById(idCheque);
             <input type="submit" value="Edit">
         </p>
     </form>
+
+    <table border="1">
+        <tr>
+            <th>IdCheque</th>
+            <th>IdStatus</th>
+            <th>DateChange</th>
+            <th>Porteur</th>
+        </tr>
+
+    <% 
+        for(ChequeStatus cs : listeChequeStatus) { %>
+            <tr>
+                <form action="" method="post">
+                    <td>
+                        <input type="text" name="idCheque" id="idCheque" value="<%= cs.getIdCheque() %>">
+                    </td>
+                    <td>
+                        <input type="text" name="idStatus" id="idStatus" value="<%= cs.getIdStatus() %>">
+                    </td>
+                    <td>
+                        <input type="date" name="idDate" id="idDate" value="<%= cs.getDateChange() %>">
+                    </td>
+                    <td>
+                        <input type="text" name="idPorteur" id="idPorteur" value="<%= cs.getPorteur() %>">
+                    </td>
+                    <td>
+                        <a href="edit">Modifier</a>
+                    </td>
+                    <td>
+                        <a href="">Supprimer</a>
+                    </td>
+                </form> 
+           </tr>
+        <% }
+    %>
+    </table>
 </body>
 </html>

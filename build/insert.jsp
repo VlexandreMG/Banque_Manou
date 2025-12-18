@@ -61,6 +61,8 @@ if (listeStatus == null) {
         <p class="error">Attention : Aucun statut disponible dans la base de données.</p>
         <% } %>
     </form>
+
+    
     
     <p><a href="init">Retour à la liste des chèques</a></p>
 </body>

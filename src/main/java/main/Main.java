@@ -3,9 +3,7 @@ package main;
 import dao.ChequeDAO;
 import dao.MvtCompteDAO;
 import java.sql.SQLException;
-import java.time.LocalDate;
 import modele.Cheque;
-import modele.ChequeStatus;
 import modele.EncCheque;
 import service.ChequeService;
 
@@ -76,6 +74,6 @@ public class Main {
 
         System.out.println(sld);
 
-        ChequeStatus cs = new ChequeStatus(10,2,1,LocalDate.now(),"Test");        
+        //ChequeStatus cs = new ChequeStatus(10,2,1,LocalDate.now(),"Test");        
     }
 }

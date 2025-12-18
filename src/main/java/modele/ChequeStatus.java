@@ -1,13 +1,11 @@
 package modele;
 
-import java.time.LocalDate;
-
 public class ChequeStatus {
 
     private int id;
     private int idCheque;
     private int idStatus;
-    private LocalDate dateChange;
+    private java.sql.Date dateChange;
     private String porteur;
 
     public ChequeStatus(int idCheque, int idStatus, String porteur) {
@@ -16,7 +14,7 @@ public class ChequeStatus {
         this.porteur = porteur;
     }
 
-    public ChequeStatus(int id, int idCheque, int idStatus, LocalDate dateChange, String porteur) {
+    public ChequeStatus(int id, int idCheque, int idStatus, java.sql.Date dateChange, String porteur) {
         this.id = id;
         this.idCheque = idCheque;
         this.idStatus = idStatus;
@@ -38,7 +36,7 @@ public class ChequeStatus {
         return idStatus;
     }
 
-    public LocalDate getDateChange() {
+    public java.sql.Date getDateChange() {
         return dateChange;
     }
 
@@ -58,7 +56,7 @@ public class ChequeStatus {
         this.idStatus = idStatus;
     }
 
-    public void setDateChange(LocalDate dateChange) {
+    public void setDateChange(java.sql.Date dateChange) {
         this.dateChange = dateChange;
     }
 
