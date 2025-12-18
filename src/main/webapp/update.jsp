@@ -50,7 +50,7 @@ listeChequeStatus = ChequeStatusDAO.findByIdCheque(idCheque);
     <% 
         for(ChequeStatus cs : listeChequeStatus) { %>
             <tr>
-                <form action="" method="post">
+                <form action="" method="get">
                     <td>
                         <input type="text" name="idCheque" id="idCheque" value="<%= cs.getIdCheque() %>">
                     </td>
@@ -67,7 +67,7 @@ listeChequeStatus = ChequeStatusDAO.findByIdCheque(idCheque);
                         <a href="edit">Modifier</a>
                     </td>
                     <td>
-                        <a href="">Supprimer</a>
+                        <a href="deleteStatus?idCheque=<%= cs.getIdCheque() %>">Supprimer</a>
                     </td>
                 </form> 
            </tr>

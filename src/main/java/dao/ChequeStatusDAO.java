@@ -256,4 +256,29 @@ public class ChequeStatusDAO {
 
         return listCS;
     }
+
+    public static void deleteByIdCheque(int id) throws SQLException {
+
+        ChequeStatus cs = null;
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = BaseAccess.connect();
+            String sql = "DELETE FROM chequeStatus WHERE id_cheque = ?";
+            st = conn.prepareStatement(sql);
+            st.setInt(1, id);
+
+            int row = st.executeUpdate();
+            System.err.println("row : " + row + "\n");
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            if (rs != null) rs.close();
+            if (st != null) st.close();
+            if (conn != null) conn.close();
+        }
+
+    }
 }

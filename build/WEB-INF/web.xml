@@ -59,4 +59,13 @@
         <url-pattern>/edit</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>ChequeStatusServlet</servlet-name>
+        <servlet-class>servlet.ChequeStatusServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ChequeStatusServlet</servlet-name>
+        <url-pattern>/deleteStatus</url-pattern>
+    </servlet-mapping>
 </web-app>
